@@ -28,7 +28,7 @@ Or manually create config:
 {
   "enabled": true,
   "fallbackModels": ["openrouter/free"],
-  "patterns": ["rate limit", "usage limit", "too many requests", "quota exceeded", "overloaded", "capacity exceeded"],
+  "patterns": ["rate limit", "usage limit", "too many requests", "quota exceeded", "overloaded", "capacity exceeded", "free usage limit", "used today's free messages", "free limit reached", "cannot connect to api", "socket connection was closed unexpectedly", "socket hang up", "econnreset", "fetch failed", "connection refused", "network error"],
   "logging": true
 }
 ```
@@ -129,7 +129,17 @@ Default location: `~/.config/opencode/rate-limit-fallback-multi.json`
     "too many requests",
     "quota exceeded",
     "overloaded",
-    "capacity exceeded"
+    "capacity exceeded",
+    "free usage limit",
+    "used today's free messages",
+    "free limit reached",
+    "cannot connect to api",
+    "socket connection was closed unexpectedly",
+    "socket hang up",
+    "econnreset",
+    "fetch failed",
+    "connection refused",
+    "network error"
   ],
   "logging": true
 }
@@ -212,7 +222,7 @@ Use a `file://` URL in your opencode.jsonc config:
 
 ## How It Works
 
-1. **Detection**: Listens for `session.status` events with retry messages matching configured patterns
+1. **Detection**: Listens for `session.status` retry messages and `session.error` messages matching configured patterns (with `fallbackOnAllErrors: true`, every `session.error` triggers a fallback)
 2. **Fallback chain**: When a rate limit is detected, the plugin aborts the current retry, reverts the session to before the last user message, and re-sends it with the next model in the `fallbackModels` list
 3. **Linear progression**: Each session independently walks forward through the list. If a session hits rate limits on models 0, 1, and 2, it will try 0 → 1 → 2 → then stop (exhausted). The list is never scanned backward
 4. **Per-session tracking**: The plugin tracks which index each session is on. A new session starts from its original model and only enters the fallback chain if it hits a rate limit

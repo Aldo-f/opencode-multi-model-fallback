@@ -34,7 +34,7 @@ Default config:
 {
   "enabled": true,
   "fallbackModels": ["openrouter/free"],
-  "patterns": ["rate limit", "usage limit", "too many requests", "quota exceeded", "overloaded", "capacity exceeded"],
+  "patterns": ["rate limit", "usage limit", "too many requests", "quota exceeded", "overloaded", "capacity exceeded", "free usage limit", "used today's free messages", "free limit reached", "cannot connect to api", "socket connection was closed unexpectedly", "socket hang up", "econnreset", "fetch failed", "connection refused", "network error"],
   "logging": true
 }
 ```
@@ -99,7 +99,17 @@ Default location: `~/.config/opencode/rate-limit-fallback-multi.json`
     "too many requests",
     "quota exceeded",
     "overloaded",
-    "capacity exceeded"
+    "capacity exceeded",
+    "free usage limit",
+    "used today's free messages",
+    "free limit reached",
+    "cannot connect to api",
+    "socket connection was closed unexpectedly",
+    "socket hang up",
+    "econnreset",
+    "fetch failed",
+    "connection refused",
+    "network error"
   ],
   "logging": true
 }
@@ -113,7 +123,7 @@ Default location: `~/.config/opencode/rate-limit-fallback-multi.json`
 | `fallbackModels` | array | `["openrouter/free"]` | Ordered list of fallback models |
 | `patterns` | string[] | see below | Custom rate limit detection patterns |
 | `logging` | boolean | `true` | Enable file-based logging |
-| `fallbackOnAllErrors` | boolean | `false` | Process generic `session.error` events as fallbacks |
+| `fallbackOnAllErrors` | boolean | `false` | Process every `session.error` event as a fallback, even when its message matches no pattern (matching `session.error` messages always trigger a fallback) |
 | `maxRetries` | number | `3` | Max number of fallback attempts per session (inclusive) |
 
 ## Logging
@@ -184,7 +194,8 @@ flowchart TD
 
 1. **Detection**: 
    - On `session.status` events with `status.type === "retry"` and message matching patterns
-   - When `fallbackOnAllErrors: true`, also reacts to `session.error` events
+   - On `session.error` events whose error message matches patterns (some providers surface limits only this way, e.g. "Free usage limit reached")
+   - When `fallbackOnAllErrors: true`, on every `session.error` event, matching or not
 
 2. **Fallback Logic**:
    - Check if `retries` (state) ≥ `maxRetries` → stop (no more attempts)

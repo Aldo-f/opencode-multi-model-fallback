@@ -86,9 +86,8 @@ export async function createPlugin(
       const isRetryEvent = event.type === 'session.status';
       const isGenericErrorEvent = event.type === 'session.error';
 
-      // Skip if not enabled for this event type
-      if (!config.fallbackOnAllErrors && !isRetryEvent) return;
-      if (config.fallbackOnAllErrors && !isRetryEvent && !isGenericErrorEvent) return;
+      // Only retry-status and session.error events can trigger a fallback
+      if (!isRetryEvent && !isGenericErrorEvent) return;
 
       // For retry events, check if it's actually a retry type
       if (isRetryEvent) {
@@ -116,15 +115,24 @@ export async function createPlugin(
           logger,
           context,
         });
-      } else if (config.fallbackOnAllErrors && isGenericErrorEvent) {
+      } else if (isGenericErrorEvent) {
         const props = event.properties as {
           sessionID: string;
-          error?: { message?: string };
+          error?: { message?: string; data?: { message?: string } };
         };
+
+        const message = props.error?.message ?? props.error?.data?.message ?? '';
+
+        // Some providers surface limits only as session.error (no retry
+        // status), so pattern-match those too. fallbackOnAllErrors keeps
+        // its old meaning: every session.error triggers a fallback.
+        if (!config.fallbackOnAllErrors && !isRateLimitMessage(message, config.patterns)) {
+          return;
+        }
 
         await processFallback({
           sessionID: props.sessionID,
-          message: props.error?.message || 'Unknown error',
+          message: message || 'Unknown error',
           config,
           fallbackModels,
           logger,

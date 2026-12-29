@@ -27,12 +27,16 @@ export interface RawConfig {
   maxRetries?: number;
 }
 
-const DEFAULT_PATTERNS = [
+export const DEFAULT_PATTERNS = [
   'rate limit',
   'usage limit',
   'too many requests',
   'quota exceeded',
   'overloaded',
+  'capacity exceeded',
+  'free usage limit',
+  'used today\'s free messages',
+  'free limit reached',
   'cannot connect to api',
   'socket connection was closed unexpectedly',
   'socket hang up',
