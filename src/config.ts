@@ -37,6 +37,7 @@ export const DEFAULT_PATTERNS = [
   'free usage limit',
   'used today\'s free messages',
   'free limit reached',
+  'insufficient credits',
   'cannot connect to api',
   'socket connection was closed unexpectedly',
   'socket hang up',

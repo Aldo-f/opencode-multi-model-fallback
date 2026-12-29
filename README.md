@@ -34,7 +34,7 @@ Default config:
 {
   "enabled": true,
   "fallbackModels": ["openrouter/free"],
-  "patterns": ["rate limit", "usage limit", "too many requests", "quota exceeded", "overloaded", "capacity exceeded", "free usage limit", "used today's free messages", "free limit reached", "cannot connect to api", "socket connection was closed unexpectedly", "socket hang up", "econnreset", "fetch failed", "connection refused", "network error"],
+  "patterns": ["rate limit", "usage limit", "too many requests", "quota exceeded", "overloaded", "capacity exceeded", "free usage limit", "used today's free messages", "free limit reached", "insufficient credits", "cannot connect to api", "socket connection was closed unexpectedly", "socket hang up", "econnreset", "fetch failed", "connection refused", "network error"],
   "logging": true
 }
 ```
@@ -103,6 +103,7 @@ Default location: `~/.config/opencode/rate-limit-fallback-multi.json`
     "free usage limit",
     "used today's free messages",
     "free limit reached",
+    "insufficient credits",
     "cannot connect to api",
     "socket connection was closed unexpectedly",
     "socket hang up",
