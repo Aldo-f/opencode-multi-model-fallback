@@ -125,9 +125,7 @@ function mockV2Ctx() {
   };
 
   const switchModel = mock(() => Promise.resolve());
-  const context = mock(() =>
-    Promise.resolve([{ type: 'user', text: 'hello fallback' }] as any)
-  );
+  const context = mock(() => Promise.resolve([{ type: 'user', text: 'hello fallback' }] as any));
   const prompt = mock(() => Promise.resolve({} as any));
 
   return {
