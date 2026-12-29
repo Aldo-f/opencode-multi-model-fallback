@@ -195,6 +195,7 @@ flowchart TD
 1. **Detection**: 
    - On `session.status` events with `status.type === "retry"` and message matching patterns
    - On `session.error` events whose error message matches patterns (some providers surface limits only this way, e.g. "Free usage limit reached")
+   - On OpenCode v2, on `session.execution.failed` events whose error message matches patterns; the plugin then switches the session model (`switchModel`) and replays the last user message (v2 has no revert, so the replay is appended)
    - When `fallbackOnAllErrors: true`, on every `session.error` event, matching or not
 
 2. **Fallback Logic**:
@@ -225,7 +226,7 @@ flowchart TD
 - **Config**: `~/.config/opencode/rate-limit-fallback-multi.json`
 - **Log file**: `~/.local/share/opencode/logs/rate-limit-fallback.log`
 - **Plugin registration**: `opencode.jsonc` (user home directory)
-- **Plugin source**: `index.ts` or `file:///path/to/opencode-multi-model-fallback/index.ts`
+- **Plugin source**: the plugin directory, e.g. `file:///path/to/opencode-multi-model-fallback` (OpenCode v2 skips configured local paths that point at a single file)
 
 ## Publishing & Distribution
 

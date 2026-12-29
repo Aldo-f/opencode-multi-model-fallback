@@ -79,7 +79,7 @@ import { createPlugin } from "jsr:@usful/opencode-multi-model-fallback"
 ```json
 {
   "plugin": [
-    "file:///home/aldo/dev/06-apps-opencode-multi-model-fallback/index.ts"
+    "file:///home/aldo/dev/06-apps-opencode-multi-model-fallback"
   ]
 }
 ```
@@ -215,7 +215,7 @@ Use a `file://` URL in your opencode.jsonc config:
 ```json
 {
   "plugin": [
-    "file:///path/to/opencode-multi-model-fallback/index.ts"
+    "file:///path/to/opencode-multi-model-fallback"
   ]
 }
 ```
